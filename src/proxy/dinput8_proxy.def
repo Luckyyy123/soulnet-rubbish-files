@@ -1,0 +1,10 @@
+LIBRARY dinput8
+EXPORTS
+    DirectInput8Create @1
+    BsRegisterModule @48
+    BsUnregisterModule @49
+    DllCanUnloadNow @50 PRIVATE
+    DllGetClassObject @51 PRIVATE
+    DllRegisterServer @52 PRIVATE
+    DllUnregisterServer @53 PRIVATE
+    GetdfDIJoystick @6

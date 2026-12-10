@@ -1,0 +1,26 @@
+name: Windows x64
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DBS_BUILD_GAME_ADAPTER=ON
+      - name: Compile
+        run: cmake --build build --config Release --target rf_dinput8_proxy --parallel
+      - name: Verify and stage
+        shell: pwsh
+        run: |
+          $dll = @(Get-ChildItem build -Recurse -File -Filter dinput8.dll)
+          if ($dll.Count -ne 1) { throw "Expected one built DLL" }
+          $dir = $dll[0].Directory.FullName
+          if (!(Test-Path "$dir/垃圾软件/垃圾文件.ini")) { throw "Missing runtime INI" }
+          New-Item -ItemType Directory -Path artifact
+          Copy-Item "$dir/dinput8.dll","$dir/垃圾软件","$dir/THIRD_PARTY_NOTICES.md" -Destination artifact -Recurse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rf-windows-x64
+          path: artifact/

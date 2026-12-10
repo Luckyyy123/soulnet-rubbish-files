@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "timestamp": 1671187933,
+  "image_size": 91176960,
+  "game_sha256": "ef5e07c55222f14ffddecf2c724a0c2a95cef0d4da0e075b0de0bb108b69498c",
+  "roots": {
+    "world": "0x477fdb8",
+    "game_data": "0x47572b8",
+    "session_manager": "0x4796260",
+    "identity_singleton": "0x4930d70"
+  },
+  "offsets": {
+    "world_player": "0x80",
+    "player_sid": "0x78",
+    "player_area": "0x1fe0",
+    "player_modules": "0x1f90",
+    "modules_transform": "0x68",
+    "transform_position": "0x80",
+    "game_player_data": "0x10",
+    "data_online_id": "0x10",
+    "data_session_type": "0xfc",
+    "manager_session": "0x18",
+    "session_lobby": "0x3f8",
+    "session_begin": "0x68",
+    "session_end": "0x70",
+    "singleton_wrapper": "0x18",
+    "wrapper_backing": "0x0",
+    "backing_identity": "0x18",
+    "identity_sid": "0x48",
+    "member_wrapper": "0x68",
+    "member_owner": "0xad",
+    "member_sid": "0xc8"
+  },
+  "limits": { "members": 16, "reads_per_sample": 192, "bytes_per_sample": 4096 },
+  "evidence": "Preserved src/legacy/defense_core.c native_local_snapshot and fixed_experimental_session. Diagnostic observations only; addresses are not retained references."
+}

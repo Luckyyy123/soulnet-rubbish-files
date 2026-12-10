@@ -1,0 +1,7 @@
+# Owned offline case only. This file is never sent to a game or network.
+BS_CONTRACT_CASE_V1
+message 49
+payload 00000000010000000000000000000000000000000000000000
+facts none
+peer 0 0
+expect 3 8 0
