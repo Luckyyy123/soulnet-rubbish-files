@@ -1,6 +1,7 @@
 # rf（垃圾软件）
 
-《黑暗之魂 3》Windows x64 联机防护模组。
+Windows x64模组。
+作者:Vesperina
 
 ## 安装
 
